@@ -576,6 +576,43 @@
 #set-left{display:none!important}
 #end-exmore{position:absolute;right:6px;z-index:2;pointer-events:none;background:#ffb21a;color:#fff;font-weight:900;font-size:10.5px;line-height:1;padding:3px 8px 4px;border-radius:999px;box-shadow:0 2px 6px #8a4b0040}
 #end-exmore[hidden]{display:none}
+
+/* ---- v253: Settings redesign: grouped panels with icon chips ---- */
+#settings .card{gap:7px}
+#settings .card>*{flex-shrink:0}
+#settings .card>h2{margin-bottom:6px}
+#settings .sg-t{align-self:center;width:min(100%,320px);padding:10px 0 0 14px;color:var(--ink-soft);font-size:11.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;text-align:left}
+#settings .sg{align-self:center;width:min(100%,320px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 1px 0 #17365c12,0 6px 16px #17365c10;overflow:hidden}
+#settings .sg>.switch,#settings .sg>summary{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:54px;margin:0;padding:8px 14px 8px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer;transform:none}
+#settings .sg>.switch.off,#settings .sg>.switch.tg.off{background:transparent;box-shadow:none;color:var(--ink)}
+#settings .sg>.switch+.switch{background-image:linear-gradient(#17365c17,#17365c17);background-size:calc(100% - 56px) 1px;background-position:56px 0;background-repeat:no-repeat}
+#settings .sg>.switch:active,#settings .sg>summary:active{background-color:#eef4fb}
+#settings .sg>.switch::before,#settings .sg>summary::before{content:"";flex:none;width:30px;height:30px;margin:0;border-radius:9px;background:var(--c) var(--ic) center/19px 19px no-repeat;-webkit-mask:none;mask:none;box-shadow:inset 0 -2px 0 #0000001f}
+#settings .sg>.switch.tg::after{width:48px;height:28px;border-radius:14px;background:#34c759 radial-gradient(circle at 34px 14px,#fff 10.5px,#fff0 11.3px)}
+#settings .sg>.switch.tg.off::after{background:#d3dbe6 radial-gradient(circle at 14px 14px,#fff 10.5px,#fff0 11.3px)}
+#settings .sg>.switch.go::after,#settings .sg>summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border:solid #a7b5c7;border-width:0 2.6px 2.6px 0;transform:rotate(-45deg);margin-right:6px}
+#settings .sg>summary{list-style:none}
+#settings .sg>summary::-webkit-details-marker{display:none}
+#settings details[open]>summary::after{transform:rotate(45deg);margin-top:-5px}
+#settings .sg-in{display:flex;flex-direction:column;gap:8px;padding:2px 14px 14px}
+#settings .sg-in .set-pair{gap:8px}
+#settings .sg-in .set-pair .btn.alt{flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:8px 6px;border:0;border-radius:12px;background:#eef4fb;box-shadow:inset 0 0 0 2px #2f8cff40;color:var(--ink);font-size:14px;font-weight:900;transform:none}
+#settings .sg-in .set-pair .btn.alt:active{background:#dfeafa}
+#settings .sg-in textarea{width:100%;box-sizing:border-box;border-radius:12px;border:2px solid #17365c1f;padding:8px;font:12px/1.35 ui-monospace,monospace;resize:none}
+#settings .sg-n{align-self:center;width:min(100%,320px);padding:0 14px;color:var(--ink-soft);font-size:12px;font-weight:700;text-align:left}
+#settings #set-msg2:empty{display:none}
+#settings .set-foot{margin:8px 0 2px;color:#9aabc0;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+#settings .sg>#title-sound-btn{--c:#2f8cff;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%209h4l5-4.2v14.4l-5-4.2h-4z%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M15.8%208.6a5%205%200%200%201%200%206.8M18.5%206a8.6%208.6%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#title-music-btn{--c:#8b5cf6;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017.5V5.5l11-2.2v12%22%2F%3E%3Cellipse%20cx%3D%226.3%22%20cy%3D%2217.6%22%20rx%3D%223.4%22%20ry%3D%222.8%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Cellipse%20cx%3D%2217.3%22%20cy%3D%2215.4%22%20rx%3D%223.4%22%20ry%3D%222.8%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#title-vibration-btn{--c:#14b8a6;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227.2%22%20y%3D%223%22%20width%3D%229.6%22%20height%3D%2218%22%20rx%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M3.3%208.5v7M20.7%208.5v7%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-shake{--c:#f97316;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012l3.2-5%203.4%2010%203.4-10%203.4%2010L19.6%207%2021%2012%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-lines{--c:#0ea5e9;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h13M8%2012h12M4%2017h11%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-bossmo{--c:#ef4444;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M12%207.5V12l3%202%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-low{--c:#22c55e;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M22%2010.5v3%22%2F%3E%3Crect%20x%3D%225.6%22%20y%3D%229.6%22%20width%3D%225%22%20height%3D%224.8%22%20rx%3D%221%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-tut{--c:#6366f1;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M9.6%209.6a2.5%202.5%200%201%201%203.4%202.3c-.7.3-1%20.9-1%201.6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216.6%22%20r%3D%22.4%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-share{--c:#06b6d4;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.5v11M7.5%208l4.5-4.5L16.5%208M5%2013v6.5h14V13%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg>#set-rate{--c:#f59e0b;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.6l2.6%205.3%205.8.8-4.2%204.1%201%205.8L12%2016.9l-5.2%202.7%201-5.8-4.2-4.1%205.8-.8z%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
+#settings .sg-bk>summary{--c:#64748b;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%204v10M8%2010l4%204%204-4M4.5%2015.5v3.5h15v-3.5%22%2F%3E%3C%2Fsvg%3E")}
 </style>
 <div id="frame">
       <canvas id="game"></canvas><div id="tod"></div><div id="speedlines"></div><div id="tut"></div>
@@ -787,22 +824,38 @@
 
         <section id="tn" class="screen hidden"><div class="tn-card"></div></section><section id="maps" class="screen hidden"><div class="card maps-card"><h2>Worlds</h2><p class="maps-sub">Complete a world for its bonus, full coins and every bit of gear you found.</p><div id="maps-list"></div><button id="maps-close" class="btn alt" type="button">Done</button></div></section><section id="igloo" class="screen hidden"><div id="ig-pad"></div><div id="ig-joy"><i></i></div><div class="ig-top"><button id="ig-back" class="ig-round" type="button" aria-label="Back"></button><div class="ig-head"><b id="ig-name">Snow hut</b><span id="ig-cosy"></span></div><div class="ig-coins"><i class="ig-c"></i><b id="ig-coins">0</b></div></div><div id="ig-hint">Drag the way you want to roll<br>Roll through the cat flap to go in</div><div id="ig-bar"><button id="ig-go" class="ig-pill" type="button">Go inside</button><button id="ig-deco" class="ig-pill main" type="button">Decorate</button><button id="ig-fr" class="ig-pill fr" type="button">Pets</button><button id="ig-mugq" class="ig-pill gold" type="button" hidden></button></div><div class="ig-sheet"><div class="ig-sh-top"><b id="ig-area">Decorate</b><button id="ig-done" class="ig-x" type="button">Done</button></div><button id="ig-mug" class="ig-mug" type="button"></button><div id="ig-spots" class="ig-spots"></div><div id="ig-items" class="ig-items"></div></div><div id="ig-msg"></div><div id="ig-fade"></div></section><section id="lvx" class="hidden"><div class="lvx-bg"></div><div class="lvx-rays"></div><div id="lvx-conf" class="lvx-conf"></div><div class="lvx-in"><div class="lvx-top"><span>LEVEL UP!</span></div><div id="lvx-badge" class="lvx-badge"></div><div id="lvx-title" class="lvx-title"></div><div class="lvx-xp"><i id="lvx-xpf"></i><span id="lvx-xpt"></span></div><div class="lvx-rw">REWARDS</div><div id="lvx-grid" class="lvx-grid"></div><div id="lvx-luck" class="lvx-luck"></div><div id="lvx-next" class="lvx-next"></div><button id="lvx-ok" class="lvx-ok" type="button">Collect!</button></div></section><section id="settings" class="screen hidden">
           <div class="card">
-            <h2>Settings</h2><div class="set-title set-sec">Sound</div><div class="switches">
-                <button id="title-sound-btn" class="switch tg" type="button">Sound: on</button>
-                <button id="title-music-btn" class="switch tg" type="button">Music: on</button>
-                <button id="title-vibration-btn" class="switch tg" type="button">Vibration: on</button>
-              </div>
-            <div class="set-title set-sec">Controls</div><div class="set-row"><span>Steering</span><button id="set-sens-down" class="set-step" type="button">−</button><b id="set-sens-v">100%</b><button id="set-sens-up" class="set-step" type="button">+</button></div>
-            <div class="switches">
-              <button id="set-left" class="switch tg off" type="button">Left-handed: off</button> <button id="set-tut" class="switch" type="button">Replay tutorial</button></div><div class="set-title set-sec">Effects</div><div class="switches"><button id="set-shake" class="switch tg" type="button">Screen shake: on</button> <button id="set-lines" class="switch tg" type="button">Speed lines: on</button> <button id="set-bossmo" class="switch tg" type="button">Boss slow-mo: on</button> <button id="set-low" class="switch tg off" type="button">Low graphics</button> <button id="set-smooth" class="switch off" type="button" hidden style="display:none">Smooth objects: off</button>
-            </div>
-            <div class="set-title set-sec">Enjoying the game?</div><div class="switches"><button id="set-share" class="switch" type="button">Share game</button> <button id="set-rate" class="switch" type="button">Rate us</button></div><div id="set-msg2" class="set-msg"></div><div class="set-save">
-              <div class="set-title">Save backup</div>
-              <div class="set-pair"><button id="save-copy" class="btn alt" type="button">Copy save code</button><button id="save-load" class="btn alt" type="button">Load save code</button></div>
-              <textarea id="save-box" rows="3" spellcheck="false" hidden></textarea>
-              <div id="save-msg" class="set-msg">Keep a copy so you never lose your progress.</div>
-            </div>
-            <button id="settings-close" class="btn alt" type="button">Done</button>
+            <h2>Settings</h2>
+<div class="sg-t">Sound</div>
+<div class="sg">
+<button id="title-sound-btn" class="switch tg" type="button">Sound</button>
+<button id="title-music-btn" class="switch tg" type="button">Music</button>
+<button id="title-vibration-btn" class="switch tg" type="button">Vibration</button>
+</div>
+<div class="sg-t">Graphics and effects</div>
+<div class="sg">
+<button id="set-shake" class="switch tg" type="button">Screen shake</button>
+<button id="set-lines" class="switch tg" type="button">Speed lines</button>
+<button id="set-bossmo" class="switch tg" type="button">Boss slow-mo</button>
+<button id="set-low" class="switch tg off" type="button">Low graphics</button>
+</div>
+<div class="sg-n">Low graphics makes the game smoother on older phones.</div>
+<div class="sg-t">More</div>
+<div class="sg">
+<button id="set-tut" class="switch go" type="button">Replay tutorial</button>
+<button id="set-share" class="switch go" type="button">Share game</button>
+<button id="set-rate" class="switch go" type="button">Rate us</button>
+</div>
+<div id="set-msg2" class="set-msg"></div>
+<details class="sg sg-bk"><summary>Backup and restore</summary>
+<div class="sg-in">
+<div class="set-pair"><button id="save-copy" class="btn alt" type="button">Copy save code</button><button id="save-load" class="btn alt" type="button">Load save code</button></div>
+<textarea id="save-box" rows="3" spellcheck="false" hidden></textarea>
+<div id="save-msg" class="set-msg">Keep a copy so you never lose your progress.</div>
+</div>
+</details>
+<div class="set-foot">Avalanche Run · Bleep Bloop Studios</div>
+<div hidden style="display:none"><div class="set-row"><span>Steering</span><button id="set-sens-down" class="set-step" type="button">−</button><b id="set-sens-v">100%</b><button id="set-sens-up" class="set-step" type="button">+</button></div><button id="set-left" class="switch tg off" type="button">Left-handed</button><button id="set-smooth" class="switch off" type="button">Smooth objects: off</button></div>
+<button id="settings-close" class="btn alt" type="button">Done</button>
           </div>
         </section>
 
